@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Calendar, MessageSquareOff, Files, Search, BellRing, FolderSync, Headset, Rocket, Video, Plug, HeartHandshake,
-  Code2, LayoutGrid, Scale, Play, Star, MessageCircle, FileText, Users, CheckCircle2, Quote,
+  Code2, LayoutGrid, Scale, Star, MessageCircle, FileText, Users, CheckCircle2, Quote,
 } from "lucide-react";
 import logoDark from "@/assets/logo-dark.svg";
 import logoLight from "@/assets/logo-light.svg";
@@ -162,10 +162,16 @@ function Index() {
           <R className="text-center"><Eyebrow dark>Cases</Eyebrow><h2 className="text-3xl font-bold italic text-lime sm:text-4xl">Franqueadoras que já organizaram sua rede.</h2></R>
           <div className="mt-14 grid gap-6 lg:grid-cols-5">
             <R className="lg:col-span-3">
-              <div className="group relative grid aspect-video place-items-center overflow-hidden rounded-3xl bg-navy shadow-soft">
-                <div className="absolute inset-0 bg-brand-gradient opacity-60" />
-                <button aria-label="Assistir vídeo Lugano" className="relative grid h-20 w-20 place-items-center rounded-full bg-lime text-navy animate-pulse-ring transition group-hover:scale-110"><Play className="ml-1 h-8 w-8 fill-current" /></button>
-                <span className="absolute bottom-5 left-6 text-lg font-semibold text-primary-foreground">Case Lugano</span>
+              <div className="relative aspect-video overflow-hidden rounded-3xl bg-navy shadow-soft">
+                <iframe
+                  src="https://www.youtube.com/embed/cMBifgVLxBI"
+                  title="Central do Franqueado — vídeo"
+                  className="absolute inset-0 h-full w-full border-0"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
               </div>
             </R>
             <div className="grid gap-6 lg:col-span-2">
