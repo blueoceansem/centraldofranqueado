@@ -106,7 +106,7 @@ function Index() {
             <R d={150}><p className="mt-6 max-w-xl text-lg text-primary-foreground/85">Comunicados, arquivos, artes e suporte às unidades em um só lugar, sabendo quem enviou e quem visualizou. Ideal para redes de alimentação que precisam manter o padrão em cada loja.</p></R>
             <R d={300} className="mt-8"><CTA>Agende sua demonstração!</CTA></R>
           </div>
-          <div className="relative h-[460px] sm:h-[560px]">
+          <div className="relative h-[460px] self-end sm:h-[560px]">
             <div className="absolute -right-24 bottom-0 h-[62%] w-[115%] rounded-t-[5rem] bg-brand-soft/70" style={{ clipPath: "polygon(10% 0, 100% 0, 100% 100%, 0 100%)" }} />
             <div className="absolute -right-10 bottom-0 h-[48%] w-[100%] rounded-t-[4rem] bg-periwinkle/60" />
             <img src={hero} alt="Gestora de franquia sorrindo com tablet" width={1024} height={1152} className="reveal absolute bottom-0 left-1/2 h-full w-auto -translate-x-1/2 object-contain object-bottom" />
