@@ -7,6 +7,19 @@ import {
 import logoDark from "@/assets/logo-dark.svg";
 import logoLight from "@/assets/logo-light.svg";
 import hero from "@/assets/hero-gestora.png";
+import studioLogo from "@/assets/studio-meus-cilios.png.asset.json";
+import patagoniaLogo from "@/assets/patagonia.png.asset.json";
+import luganoLogo from "@/assets/lugano.png.asset.json";
+import futuroLogo from "@/assets/franquias-do-futuro.png.asset.json";
+import barLogo from "@/assets/bar-do.png.asset.json";
+import bellaLogo from "@/assets/bella-gula.png.asset.json";
+import balanceadoLogo from "@/assets/balanceado.png.asset.json";
+import bancaLogo from "@/assets/banca-40.png.asset.json";
+import doffeeLogo from "@/assets/doffee.png.asset.json";
+import bubbleLogo from "@/assets/bubble-mix.png.asset.json";
+import connectLogo from "@/assets/connect-serasa-experian.png.asset.json";
+import saudeLogo from "@/assets/saude-no-copo.png.asset.json";
+import zappimLogo from "@/assets/zappim.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,7 +97,21 @@ function Index() {
     { i: Plug, t: "Integração via API com o ERP da rede" },
     { i: HeartHandshake, t: "Atendimento humano na implantação e no suporte" },
   ];
-  const logos = ["Lugano", "Rede Sabor", "Bella Massa", "Grão Nobre", "Açaí Prime", "Burger Lab", "Pão & Cia", "Sushi Way"];
+  const logos = [
+    { name: "Studio Meus Cílios", asset: studioLogo },
+    { name: "Patagonia", asset: patagoniaLogo },
+    { name: "Lugano", asset: luganoLogo },
+    { name: "Franquias do Futuro", asset: futuroLogo },
+    { name: "Bar do", asset: barLogo },
+    { name: "Bella Gula", asset: bellaLogo },
+    { name: "Balanceado", asset: balanceadoLogo },
+    { name: "Banca 40", asset: bancaLogo },
+    { name: "Doffee", asset: doffeeLogo },
+    { name: "Bubble Mix", asset: bubbleLogo },
+    { name: "Connect Serasa Experian", asset: connectLogo },
+    { name: "Saúde no Copo", asset: saudeLogo },
+    { name: "Zappim", asset: zappimLogo },
+  ];
 
   return (
     <div className="overflow-x-hidden bg-background font-sans text-foreground">
@@ -174,23 +201,24 @@ function Index() {
                 />
               </div>
             </R>
-            <div className="grid gap-6 lg:col-span-2">
-              {["Meg", "Fes"].map((n, k) => (
-                <R key={n} d={k * 150}>
-                  <div className="h-full rounded-3xl bg-card p-7 shadow-soft">
-                    <Quote className="h-8 w-8 text-brand" />
-                    <p className="mt-3 text-muted-foreground">[Depoimento {n}, se gravado]</p>
-                    <div className="mt-4 flex text-lime">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-                    <p className="mt-2 font-semibold text-navy">{n}</p>
-                  </div>
-                </R>
-              ))}
-            </div>
+            <R d={150} className="lg:col-span-2">
+              <figure className="flex h-full flex-col justify-center rounded-3xl bg-card p-7 shadow-soft">
+                <Quote className="h-8 w-8 text-brand" />
+                <blockquote className="mt-5 text-lg leading-relaxed text-navy">“Antes, a comunicação da rede se perdia entre grupos e mensagens. Com a Central do Franqueado, reunimos os comunicados, os materiais e o suporte em um só lugar. Ficou mais fácil acompanhar quem leu cada orientação e manter todas as unidades alinhadas ao padrão da marca.”</blockquote>
+                <figcaption className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">Depoimento sugerido · aguardando validação de um cliente</figcaption>
+              </figure>
+            </R>
           </div>
           <div className="mt-16 overflow-hidden">
-            <div className="flex w-max animate-marquee gap-6">
-              {[...logos, ...logos].map((l, k) => (
-                <div key={k} className="rounded-2xl bg-card/10 px-10 py-5 text-lg font-bold text-primary-foreground/80 ring-1 ring-primary-foreground/20">{l}</div>
+            <div className="client-logo-track flex w-max animate-marquee" aria-label="Logos das redes">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex shrink-0 items-center gap-6 pr-6" aria-hidden={copy === 1 ? true : undefined}>
+                  {logos.map((logo) => (
+                    <div key={logo.name} className="flex h-28 w-48 shrink-0 items-center justify-center rounded-lg bg-card px-5 py-4">
+                      <img src={logo.asset.url} alt={copy === 0 ? logo.name : ""} loading="lazy" className="max-h-20 max-w-full object-contain" />
+                    </div>
+                  ))}
+                </div>
               ))}
             </div>
           </div>

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep client logos as individual CDN asset pointers in the social-proof marquee so uploaded artwork remains lightweight and independently accessible.
