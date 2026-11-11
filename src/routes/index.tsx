@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Calendar, MessageSquareOff, Files, Search, BellRing, FolderSync, Headset, Rocket, Video, Plug, HeartHandshake,
-  Code2, LayoutGrid, Scale, Star, MessageCircle, FileText, Users, CheckCircle2, Quote,
+  Code2, LayoutGrid, Scale, Star, MessageCircle, FileText, Users, CheckCircle2,
 } from "lucide-react";
 import logoDark from "@/assets/logo-dark.svg";
 import logoLight from "@/assets/logo-light.svg";
@@ -187,8 +187,8 @@ function Index() {
         <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-[5rem] bg-periwinkle/30 -rotate-12" />
         <div className="relative mx-auto max-w-6xl px-6">
           <R className="text-center"><Eyebrow dark>Cases</Eyebrow><h2 className="text-3xl font-bold italic text-lime sm:text-4xl">Franqueadoras que já organizaram sua rede.</h2></R>
-          <div className="mt-14 grid gap-6 lg:grid-cols-5">
-            <R className="lg:col-span-3">
+          <div className="mx-auto mt-14 max-w-4xl">
+            <R>
               <div className="relative aspect-video overflow-hidden rounded-3xl bg-navy shadow-soft">
                 <iframe
                   src="https://www.youtube.com/embed/cMBifgVLxBI"
@@ -201,13 +201,6 @@ function Index() {
                 />
               </div>
             </R>
-            <R d={150} className="lg:col-span-2">
-              <figure className="flex h-full flex-col justify-center rounded-3xl bg-card p-7 shadow-soft">
-                <Quote className="h-8 w-8 text-brand" />
-                <blockquote className="mt-5 text-lg leading-relaxed text-navy">“Antes, a comunicação da rede se perdia entre grupos e mensagens. Com a Central do Franqueado, reunimos os comunicados, os materiais e o suporte em um só lugar. Ficou mais fácil acompanhar quem leu cada orientação e manter todas as unidades alinhadas ao padrão da marca.”</blockquote>
-                <figcaption className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">Depoimento sugerido · aguardando validação de um cliente</figcaption>
-              </figure>
-            </R>
           </div>
           <div className="mt-16 overflow-hidden">
             <div className="client-logo-track flex w-max animate-marquee" aria-label="Logos das redes">
@@ -215,7 +208,7 @@ function Index() {
                 <div key={copy} className="flex shrink-0 items-center gap-6 pr-6" aria-hidden={copy === 1 ? true : undefined}>
                   {logos.map((logo) => (
                     <div key={logo.name} className="flex h-28 w-48 shrink-0 items-center justify-center rounded-lg bg-card px-5 py-4">
-                      <img src={logo.asset.url} alt={copy === 0 ? logo.name : ""} loading="lazy" className="max-h-20 max-w-full object-contain" />
+                      <img src={logo.asset.url} alt={copy === 0 ? logo.name : ""} className="max-h-20 max-w-full object-contain" />
                     </div>
                   ))}
                 </div>

@@ -181,7 +181,6 @@
 @utility shadow-soft { box-shadow: 0 20px 50px -20px color-mix(in oklab, var(--brand) 35%, transparent); }
 @utility bg-brand-gradient { background: linear-gradient(135deg, var(--brand), color-mix(in oklab, var(--brand) 70%, var(--periwinkle))); }
 .client-logo-track { animation-duration: 45s; }
-.client-logo-track:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .client-logo-track { animation: none; }
 }
