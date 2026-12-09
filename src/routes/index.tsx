@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitDemo } from "@/lib/demo.functions";
 import {
   Calendar, MessageSquareOff, Files, Search, BellRing, FolderSync, Headset, Rocket, Video, Plug, HeartHandshake,
   Code2, LayoutGrid, Scale, Star, MessageCircle, FileText, Users, CheckCircle2,
@@ -261,6 +263,51 @@ function Index() {
 
 function DemoForm() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  const sendDemo = useServerFn(submitDemo);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending) return;
+
+    const fields = new FormData(event.currentTarget);
+    const params = new URLSearchParams(window.location.search);
+    const field = (name: string) => String(fields.get(name) ?? "").trim();
+    setSending(true);
+    setError(false);
+
+    try {
+      await sendDemo({
+        data: {
+          nome: field("nome"),
+          email: field("email"),
+          whatsapp: field("whatsapp"),
+          rede: field("rede"),
+          cargo: field("cargo"),
+          unidades: field("unidades"),
+          comunicacao: field("comunicacao"),
+          utm_source: params.get("utm_source") ?? "",
+          utm_medium: params.get("utm_medium") ?? "",
+          utm_campaign: params.get("utm_campaign") ?? "",
+          utm_content: params.get("utm_content") ?? "",
+          utm_term: params.get("utm_term") ?? "",
+        },
+      });
+    } catch {
+      setError(true);
+      setSending(false);
+      return;
+    }
+
+    try {
+      (window as Window & { fbq?: (command: string, event: string) => void }).fbq?.("track", "Lead");
+    } catch {
+      // A tracking error must not hide a successful submission.
+    }
+    setSent(true);
+  }
+
   const input = "w-full rounded-xl border border-input bg-background px-4 py-3 text-navy outline-none transition focus:border-ring focus:ring-2 focus:ring-ring/30";
   const Chips = ({ name, opts }: { name: string; opts: string[] }) => (
     <div className="flex flex-wrap gap-2">
@@ -279,15 +326,18 @@ function DemoForm() {
     </div>
   );
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4 rounded-3xl bg-card p-8 shadow-soft">
-      <input required placeholder="Nome" className={input} />
-      <input required type="email" placeholder="E-mail" className={input} />
-      <input required type="tel" placeholder="WhatsApp" className={input} />
-      <input required placeholder="Nome da rede" className={input} />
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl bg-card p-8 shadow-soft">
+      <input required name="nome" placeholder="Nome" className={input} />
+      <input required name="email" type="email" placeholder="E-mail" className={input} />
+      <input required name="whatsapp" type="tel" placeholder="WhatsApp" className={input} />
+      <input required name="rede" placeholder="Nome da rede" className={input} />
       <div><p className="mb-2 text-sm font-semibold text-navy">Cargo</p><Chips name="cargo" opts={["Sócio/Fundador", "Diretor", "Gerente", "Outro"]} /></div>
       <div><p className="mb-2 text-sm font-semibold text-navy">Nº de unidades</p><Chips name="unidades" opts={["Até 9", "10-49", "50-149", "150+"]} /></div>
-      <textarea required rows={3} placeholder="Como sua rede se comunica com os franqueados hoje?" className={input} />
-      <button className="w-full rounded-full bg-lime py-4 font-semibold text-navy transition hover:-translate-y-0.5 hover:brightness-95">Agendar minha demonstração!</button>
+      <textarea required name="comunicacao" rows={3} placeholder="Como sua rede se comunica com os franqueados hoje?" className={input} />
+      {error && <p role="alert" className="text-sm text-destructive">Não foi possível enviar seus dados. Tente novamente.</p>}
+      <button type="submit" disabled={sending} className="w-full rounded-full bg-lime py-4 font-semibold text-navy transition hover:-translate-y-0.5 hover:brightness-95 disabled:opacity-70">
+        {sending ? "Enviando…" : "Agendar minha demonstração!"}
+      </button>
     </form>
   );
 }
